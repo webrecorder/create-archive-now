@@ -1,17 +1,15 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, viewport-fit=cover" />
   <meta name="description" content="<%= description %>" />
-  <link rel="icon" type="image/svg+xml" href="<%= homeUrl %>/favicon.svg" />
-  <link rel="apple-touch-icon" type="image/svg+xml" href="<%= homeUrl %>/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://cdn.webrecorder.net/" />
-  <title>
-    <%- title %>
-  </title>
-  <link rel="sitemap" href="<%= homeUrl %>/sitemap-index.xml" />
+  <title><%- title %></title>
+  <link rel="canonical" href="<%= homeUrl %>/" />
+  <link rel="sitemap" href="/sitemap.xml" />
   <% if (landingSiteUrl) { %>
   <script>
     if (!window.location.hash) {
@@ -19,19 +17,19 @@
     }
   </script>
   <% } %>
-  <meta property="og:image" content="<%= homeUrl %>/_astro/og.BLv3EsOH.avif" />
+  <meta property="og:image" content="<%= homeUrl %>/og.jpg" />
   <meta property="og:image:alt" content="Webrecorder">
   <meta property="og:title" content="<%= title %>" />
-  <meta property="og:url" content="<%= homeUrl %>" />
+  <meta property="og:url" content="<%= homeUrl %>/" />
   <meta property="og:description" content="<%= description %>" />
   <meta property="og:site_name" content="Webrecorder" />
   <meta property="og:type" content="website" />
   <!-- Twitter Tags -->
-  <meta property="twitter:card" content="website" />
+  <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:site" content="@webrecorder_io" />
   <meta property="twitter:description" content="<%= description %>" />
   <meta property="twitter:title" content="<%= title %>" />
-  <meta property="twitter:image" content="<%= homeUrl %>/_astro/og.BLv3EsOH.avif" />
+  <meta property="twitter:image" content="<%= homeUrl %>/og.jpg" />
   <meta property="twitter:image:alt" content="Webrecorder" />
 
   <meta name="theme-color" content="#4d7c0f" />

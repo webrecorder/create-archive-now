@@ -9,7 +9,6 @@ const ForkTsCheckerWebpackPlugin = require("fork-ts-checker-webpack-plugin");
 
 const BANNER = `[name].js is part of the Webrecorder Create Archive Now! (CAN!) (https://create.webrecorder.net/) Copyright (C) 2024-${new Date().getFullYear()}, Webrecorder Software. Licensed under the Affero General Public License v3.`;
 
-
 /** @type {import('webpack').Configuration} */
 module.exports = (env, argv) => {
   return {
@@ -24,9 +23,7 @@ module.exports = (env, argv) => {
     },
     resolve: {
       extensions: [".ts", ".js"],
-      plugins: [
-        new TsconfigPathsPlugin(),
-      ],
+      plugins: [new TsconfigPathsPlugin()],
     },
 
     //devtool: argv.mode === "production" ? undefined : "source-map",
@@ -113,6 +110,11 @@ module.exports = (env, argv) => {
       new MiniCssExtractPlugin(),
       new CopyPlugin({
         patterns: [
+          // Static files
+          {
+            from: path.resolve(__dirname, "public"),
+            to: path.resolve(__dirname, "dist"),
+          },
           // Copy Shoelace assets to dist/shoelace
           {
             from: path.resolve(
